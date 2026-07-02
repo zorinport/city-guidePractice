@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-1-seed-attractions" author="zorin">
+        <insert tableName="attractions">
+            <column name="name" value="Монумент Ладья"/>
+            <column name="category" value="MONUMENT"/>
+            <column name="city" value="Самара"/>
+            <column name="latitude" valueNumeric="53.2038"/>
+            <column name="longitude" valueNumeric="50.1173"/>
+            <column name="created_at" valueDate="2026-01-01T10:00:00"/>
+        </insert>
+        <insert tableName="attractions">
+            <column name="name" value="Иверский женский монастырь"/>
+            <column name="category" value="RELIGION"/>
+            <column name="city" value="Самара"/>
+            <column name="latitude" valueNumeric="53.1913"/>
+            <column name="longitude" valueNumeric="50.0975"/>
+            <column name="created_at" valueDate="2026-01-01T10:00:00"/>
+        </insert>
+        <insert tableName="attractions">
+            <column name="name" value="Струковский сад"/>
+            <column name="category" value="PARK"/>
+            <column name="city" value="Самара"/>
+            <column name="latitude" valueNumeric="53.1918"/>
+            <column name="longitude" valueNumeric="50.0985"/>
+            <column name="created_at" valueDate="2026-01-01T10:00:00"/>
+        </insert>
+        <insert tableName="attractions">
+            <column name="name" value="Жигулёвский пивзавод"/>
+            <column name="category" value="LANDMARK"/>
+            <column name="city" value="Самара"/>
+            <column name="latitude" valueNumeric="53.1934"/>
+            <column name="longitude" valueNumeric="50.0999"/>
+            <column name="created_at" valueDate="2026-01-01T10:00:00"/>
+        </insert>
+        <insert tableName="attractions">
+            <column name="name" value="Красная площадь"/>
+            <column name="category" value="LANDMARK"/>
+            <column name="city" value="Москва"/>
+            <column name="latitude" valueNumeric="55.7539"/>
+            <column name="longitude" valueNumeric="37.6208"/>
+            <column name="created_at" valueDate="2026-01-01T10:00:00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="002-2-seed-reviews" author="zorin">
+        <insert tableName="reviews">
+            <column name="attraction_id" valueComputed="(SELECT id FROM attractions WHERE name = 'Монумент Ладья')"/>
+            <column name="user_id" value="user1"/>
+            <column name="rating" valueNumeric="5"/>
+            <column name="text" value="Очень красиво на закате!"/>
+            <column name="created_at" valueDate="2026-02-01T12:00:00"/>
+        </insert>
+        <insert tableName="reviews">
+            <column name="attraction_id" valueComputed="(SELECT id FROM attractions WHERE name = 'Монумент Ладья')"/>
+            <column name="user_id" value="user2"/>
+            <column name="rating" valueNumeric="4"/>
+            <column name="text" value="Хорошее место для прогулок"/>
+            <column name="created_at" valueDate="2026-02-02T12:00:00"/>
+        </insert>
+        <insert tableName="reviews">
+            <column name="attraction_id" valueComputed="(SELECT id FROM attractions WHERE name = 'Струковский сад')"/>
+            <column name="user_id" value="user1"/>
+            <column name="rating" valueNumeric="3"/>
+            <column name="text" value="Неплохо, но людно"/>
+            <column name="created_at" valueDate="2026-02-03T12:00:00"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: city-guide-postgres
+    environment:
+      POSTGRES_DB: city_guide
+      POSTGRES_USER: city_guide
+      POSTGRES_PASSWORD: city_guide
+    ports:
+      - "5432:5432"
+    volumes:
+      - city_guide_data:/var/lib/postgresql/data
+
+volumes:
+  city_guide_data:
